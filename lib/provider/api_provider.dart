@@ -13,6 +13,12 @@ import '../models/add_wizard_form.dart';
 class ApiProvider {
   static Future<String> getTokenapiCall(
       GenerateTokenRequest generateTokenRequest) async {
+    if (generateTokenRequest.postSecretKey.isEmpty) {
+      throw StateError(
+        'KABAD_API_SECRET is not configured. Use a trusted backend for production token generation.',
+      );
+    }
+
     var headers = {'Content-Type': 'application/json'};
     var payload = json.encode({
       'post_client_id': generateTokenRequest.posClientId,
