@@ -32,14 +32,25 @@ lib/
   widget/     Reusable UI components
 ```
 
-## Run locally
+## Local development
 
 1. Install a Flutter/Dart SDK compatible with the constraint in `pubspec.yaml` (currently `>=2.16.2 <3.0.0`).
 2. Clone the repository and run `flutter pub get`.
-3. Review the API configuration under `lib/core/` and the API provider before connecting to a live backend.
-4. Run `flutter run` on a supported device or emulator.
+3. The token-generation flow reads `KABAD_API_SECRET` from a Dart compile-time environment declaration. For a temporary local test only, supply it with:
 
-The app depends on external API services for rate-card and pickup-related data. Their availability, credentials and backend configuration are environment-dependent.
+```bash
+flutter run --dart-define=KABAD_API_SECRET=YOUR_TEST_SECRET
+```
+
+Do not put a real value in source files, commit messages, screenshots or this README.
+
+## Important security warning
+
+The original repository contained a hard-coded API secret in its Flutter source. That value has been removed from the current source tree and should be treated as compromised. **Ask the Kabad Online service owner to revoke/rotate it.**
+
+Using `--dart-define` prevents the value from being committed as source text, but it does **not** make it secure: values compiled into a Flutter client can be extracted from the application package. Do not ship a production build with a privileged API secret embedded in it. The correct production design is to move token generation and authenticated service calls to a trusted backend, which keeps the secret server-side, and let the Flutter app call that backend.
+
+The token request now fails clearly when no local development secret is configured. Production API functionality requires the backend-proxy change; that backend is not part of this repository.
 
 ## Notes
 
